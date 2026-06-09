@@ -1,0 +1,23 @@
+# ===== Render 云平台部署配置 =====
+# 
+# 此文件告诉 Render 如何构建和运行你的服务
+# 推送到 GitHub 后，Render 会自动读取此文件进行部署
+
+services:
+  # Web 服务定义
+  - type: web                    # 服务类型：Web 应用
+    name: nexus-mall             # 服务名称（在 Render 控制台中显示）
+    runtime: python              # 运行时：Python
+    plan: free                   # 使用免费套餐
+    buildCommand: pip install -r requirements.txt   # 构建命令：安装依赖
+    startCommand: uvicorn backend.app:app --host 0.0.0.0 --port $PORT --workers 1 --proxy-headers  # 启动命令
+    healthCheckPath: /health     # 健康检查路径
+    envVars:
+      - key: PYTHON_VERSION      # Python 版本
+        value: "3.12.0"
+      - key: DATABASE_PATH       # 数据库文件路径（持久化存储卷）
+        value: /var/data/shopping_mall.db
+    disk:
+      name: nexus-data           # 持久化磁盘名称
+      mountPath: /var/data       # 挂载路径（数据库文件存放位置）
+      sizeGB: 1                  # 磁盘大小：1GB

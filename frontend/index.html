@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <!-- ===== HTML 文档头部 ===== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛒 暗黑科技商城 - NEXUS MALL</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- 自定义样式表 -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    
+    <!-- Tailwind 自定义配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cyber-black': '#0a0a0f',
+                        'cyber-dark': '#12121a',
+                        'cyber-gray': '#1a1a2e',
+                        'cyber-light': '#252540',
+                        'neon-blue': '#00d4ff',
+                        'neon-purple': '#8b5cf6',
+                        'neon-pink': '#ec4899',
+                        'neon-green': '#10b981',
+                        'neon-red': '#ef4444',
+                        'neon-yellow': '#f59e0b',
+                    },
+                    fontFamily: {
+                        'orbitron': ['Orbitron', 'sans-serif'],
+                        'rajdhani': ['Rajdhani', 'sans-serif'],
+                        'noto': ['Noto Sans SC', 'sans-serif'],
+                    },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-in': 'slideIn 0.5s ease-out',
+                        'fade-in': 'fadeIn 0.3s ease-out',
+                        'scale-in': 'scaleIn 0.2s ease-out',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(0, 212, 255, 0.2), 0 0 10px rgba(0, 212, 255, 0.1)' },
+                            '100%': { boxShadow: '0 0 20px rgba(0, 212, 255, 0.4), 0 0 40px rgba(0, 212, 255, 0.2)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateX(100%)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.9)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-cyber-black text-white font-noto min-h-screen">
+    <!-- 粒子背景 -->
+    <div id="particles-bg" class="fixed inset-0 pointer-events-none z-0"></div>
+    
+    <!-- ===== 导航栏 ===== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="bg-cyber-dark/80 backdrop-blur-xl border-b border-neon-blue/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-3 cursor-pointer" onclick="loadProducts()">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center animate-glow">
+                            <span class="text-xl font-bold">N</span>
+                        </div>
+                        <div>
+                            <h1 class="font-orbitron text-lg font-bold bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">NEXUS MALL</h1>
+                            <p class="text-[10px] text-gray-500 font-rajdhani tracking-widest">暗黑科技商城</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 搜索栏 -->
+                    <div class="hidden md:flex flex-1 max-w-xl mx-8">
+                        <div class="relative w-full group">
+                            <input id="search-input" type="text" placeholder="搜索科技好物..."
+                                class="w-full bg-cyber-gray/50 border border-cyber-light rounded-full px-5 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-neon-blue/50 focus:bg-cyber-gray transition-all duration-300"
+                                onkeydown="if(event.key==='Enter')handleSearch()">
+                            <button onclick="handleSearch()" class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-neon-blue/20 hover:bg-neon-blue/40 transition-colors">
+                                <svg class="w-4 h-4 text-neon-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 功能按钮 -->
+                    <div class="flex items-center space-x-4">
+                        <button onclick="showOrders()" class="relative p-2 rounded-lg hover:bg-cyber-gray/50 transition-colors group" title="我的订单">
+                            <svg class="w-5 h-5 text-gray-400 group-hover:text-neon-blue transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                            </svg>
+                        </button>
+                        <button onclick="toggleCart()" class="relative p-2 rounded-lg hover:bg-cyber-gray/50 transition-colors group" title="购物车">
+                            <svg class="w-5 h-5 text-gray-400 group-hover:text-neon-blue transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/>
+                            </svg>
+                            <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-neon-pink text-white text-xs flex items-center justify-center font-bold opacity-0 scale-0 transition-all duration-300">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== 主内容区域 ===== -->
+    <main class="pt-16 relative z-10">
+        <!-- Hero 横幅 -->
+        <section id="hero-banner" class="relative overflow-hidden py-20 px-4">
+            <div class="absolute inset-0 bg-gradient-to-br from-cyber-dark via-cyber-black to-cyber-gray"></div>
+            <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(rgba(0,212,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.1) 1px, transparent 1px); background-size: 50px 50px;"></div>
+            
+            <div class="relative max-w-7xl mx-auto text-center">
+                <h2 class="font-orbitron text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink bg-clip-text text-transparent animate-glow">
+                    NEXUS MALL
+                </h2>
+                <p class="text-gray-400 text-lg md:text-xl mb-8 font-rajdhani tracking-wider">探索未来科技 · 开启无限可能</p>
+                
+                <!-- 统计数据 -->
+                <div class="flex justify-center gap-8 md:gap-16 mb-8">
+                    <div class="text-center">
+                        <div id="stat-products" class="font-orbitron text-3xl font-bold text-neon-blue">0</div>
+                        <div class="text-xs text-gray-500 mt-1">科技好物</div>
+                    </div>
+                    <div class="text-center">
+                        <div id="stat-categories" class="font-orbitron text-3xl font-bold text-neon-purple">0</div>
+                        <div class="text-xs text-gray-500 mt-1">精选分类</div>
+                    </div>
+                    <div class="text-center">
+                        <div id="stat-sale" class="font-orbitron text-3xl font-bold text-neon-pink">0</div>
+                        <div class="text-xs text-gray-500 mt-1">限时特惠</div>
+                    </div>
+                </div>
+                
+                <button onclick="loadProducts()" class="px-8 py-3 bg-gradient-to-r from-neon-blue to-neon-purple rounded-full font-bold text-sm hover:shadow-lg hover:shadow-neon-blue/30 transition-all duration-300 transform hover:scale-105">
+                    🚀 立即探索
+                </button>
+            </div>
+        </section>
+
+        <!-- 分类标签栏 -->
+        <section class="sticky top-16 z-40 bg-cyber-dark/90 backdrop-blur-xl border-b border-cyber-light/30">
+            <div class="max-w-7xl mx-auto px-4 py-3">
+                <div id="category-tabs" class="flex space-x-2 overflow-x-auto scrollbar-hide">
+                    <!-- 分类标签由 JS 动态生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 促销专区 -->
+        <section id="sale-section" class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-1 h-6 bg-gradient-to-b from-neon-pink to-neon-red rounded-full"></div>
+                    <h3 class="font-orbitron text-xl font-bold">⚡ 限时特惠</h3>
+                    <span class="px-2 py-0.5 bg-neon-pink/20 text-neon-pink text-xs rounded-full animate-pulse">LIVE</span>
+                </div>
+            </div>
+            <div id="sale-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- 促销商品由 JS 动态加载 -->
+            </div>
+        </section>
+
+        <!-- 精选推荐 -->
+        <section id="featured-section" class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex items-center space-x-3 mb-6">
+                <div class="w-1 h-6 bg-gradient-to-b from-neon-blue to-neon-purple rounded-full"></div>
+                <h3 class="font-orbitron text-xl font-bold">🔥 精选推荐</h3>
+            </div>
+            <div id="featured-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- 精选商品由 JS 动态加载 -->
+            </div>
+        </section>
+
+        <!-- 全部商品 -->
+        <section id="all-products-section" class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center space-x-3">
+                    <div class="w-1 h-6 bg-gradient-to-b from-neon-green to-neon-blue rounded-full"></div>
+                    <h3 id="section-title" class="font-orbitron text-xl font-bold">📦 全部商品</h3>
+                </div>
+                <!-- 排序选择器 -->
+                <select id="sort-select" onchange="handleSort()" class="bg-cyber-gray border border-cyber-light rounded-lg px-3 py-1.5 text-sm text-gray-300 focus:outline-none focus:border-neon-blue/50 cursor-pointer">
+                    <option value="newest">最新上架</option>
+                    <option value="sales">销量优先</option>
+                    <option value="rating">评分最高</option>
+                    <option value="price_asc">价格低→高</option>
+                    <option value="price_desc">价格高→低</option>
+                </select>
+            </div>
+            <div id="all-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- 全部商品由 JS 动态加载 -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== 购物车侧边栏 ===== -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300" onclick="toggleCart()"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-cyber-dark border-l border-neon-blue/20 z-50 transform translate-x-full transition-transform duration-500 ease-out flex flex-col">
+        <!-- 购物车头部 -->
+        <div class="flex items-center justify-between p-6 border-b border-cyber-light">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-neon-blue/20 flex items-center justify-center">
+                    <svg class="w-4 h-4 text-neon-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/>
+                    </svg>
+                </div>
+                <h3 class="font-orbitron text-lg font-bold">购物车</h3>
+                <span id="cart-count" class="text-xs text-gray-500">(0件商品)</span>
+            </div>
+            <button onclick="toggleCart()" class="p-2 hover:bg-cyber-gray rounded-lg transition-colors">
+                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- 购物车列表 -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3">
+            <!-- 购物车商品由 JS 动态加载 -->
+            <div class="flex flex-col items-center justify-center h-full text-gray-500">
+                <svg class="w-16 h-16 mb-4 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/>
+                </svg>
+                <p class="text-sm">购物车空空如也</p>
+                <p class="text-xs text-gray-600 mt-1">去挑选一些科技好物吧</p>
+            </div>
+        </div>
+        
+        <!-- 购物车底部 -->
+        <div class="border-t border-cyber-light p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <span class="text-gray-400">合计</span>
+                <span id="cart-total" class="font-orbitron text-2xl font-bold text-neon-blue">¥0.00</span>
+            </div>
+            <button onclick="checkout()" id="checkout-btn" class="w-full py-3 bg-gradient-to-r from-neon-blue to-neon-purple rounded-xl font-bold text-sm hover:shadow-lg hover:shadow-neon-blue/30 transition-all duration-300 transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none">
+                🛒 立即结算
+            </button>
+            <button onclick="clearCart()" id="clear-cart-btn" class="w-full py-2 border border-cyber-light rounded-xl text-sm text-gray-400 hover:text-neon-red hover:border-neon-red/30 transition-colors">
+                清空购物车
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== 订单弹窗 ===== -->
+    <div id="orders-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-cyber-dark border border-cyber-light rounded-2xl w-full max-w-2xl max-h-[80vh] overflow-hidden animate-scale-in">
+            <div class="flex items-center justify-between p-6 border-b border-cyber-light">
+                <h3 class="font-orbitron text-lg font-bold">📋 我的订单</h3>
+                <button onclick="closeOrdersModal()" class="p-2 hover:bg-cyber-gray rounded-lg transition-colors">
+                    <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="orders-list" class="p-6 overflow-y-auto max-h-[60vh] space-y-4">
+                <!-- 订单列表由 JS 动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Toast 通知 ===== -->
+    <div id="toast-container" class="fixed top-20 right-4 z-[60] space-y-2"></div>
+
+    <!-- ===== JS 模块 ===== -->
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/cart.js"></script>
+    <script src="/static/js/products.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

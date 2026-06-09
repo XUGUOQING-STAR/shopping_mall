@@ -1,0 +1,18 @@
+# ===== 暗黑科技购物商城 - 生产环境依赖 =====
+# 
+# 所有依赖版本经过兼容性测试，确保部署稳定
+
+# FastAPI - 高性能异步 Web 框架
+fastapi==0.104.1
+
+# Uvicorn - ASGI 生产服务器（含 uvloop/httptools 高性能组件）
+uvicorn[standard]==0.24.0
+
+# Pydantic v2 - 数据验证和序列化（FastAPI 核心依赖）
+pydantic==2.5.2
+
+# aiosqlite - 异步 SQLite 驱动
+aiosqlite==0.19.0
+
+# APScheduler - 定时任务调度器（用于自动刷新促销商品）
+apscheduler==3.10.4

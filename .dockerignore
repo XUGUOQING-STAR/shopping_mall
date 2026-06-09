@@ -1,0 +1,41 @@
+# ===== Docker 构建排除文件 =====
+# 列出不需要复制到 Docker 镈像中的文件和目录
+# 减小镜像体积，加快构建速度
+
+# Python 缓存和字节码
+__pycache__
+*.py[cod]
+*.pyo
+*.egg-info
+dist
+build
+.eggs
+
+# 虚拟环境
+venv
+.venv
+env
+.env
+
+# IDE 配置文件
+.vscode
+.idea
+*.swp
+*.swo
+
+# Git 版本控制
+.git
+.gitignore
+
+# 本地数据库文件（容器内会重新创建）
+*.db
+
+# Docker 相关
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# 文档和杂项
+README.md
+LICENSE
+*.md

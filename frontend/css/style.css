@@ -1,0 +1,594 @@
+/*
+ * ===== 暗黑科技商城 - 全局样式表 =====
+ * 
+ * 本文件包含所有自定义CSS样式，主要实现：
+ * 1. 科技感粒子背景效果
+ * 2. 商品卡片悬停光效动画
+ * 3. 购物车侧边栏动画
+ * 4. 自定义滚动条样式
+ * 5. 各种微交互动画效果
+ * 6. 响应式适配样式
+ */
+
+/* ===== 全局基础样式 ===== */
+
+/* 确保所有元素使用 border-box 盒模型 */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* 自定义滚动条 - WebKit 浏览器（Chrome、Safari、Edge） */
+::-webkit-scrollbar {
+    width: 6px;           /* 滚动条宽度 */
+    height: 6px;          /* 水平滚动条高度 */
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0f;  /* 滚动条轨道颜色 */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #252540;  /* 滚动条滑块颜色 */
+    border-radius: 3px;   /* 圆角 */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #00d4ff;  /* 滑块悬停时变为霓虹蓝 */
+}
+
+/* Firefox 浏览器滚动条 */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #252540 #0a0a0f;
+}
+
+/* 隐藏滚动条但保留滚动功能（用于分类标签栏） */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+
+/* ===== 粒子背景效果 ===== */
+
+/* 粒子容器 */
+#particles-bg {
+    background: 
+        /* 径向渐变：营造深邃空间感 */
+        radial-gradient(ellipse at 20% 50%, rgba(0, 212, 255, 0.03) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.03) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(236, 72, 153, 0.02) 0%, transparent 50%);
+}
+
+/* 粒子点动画 - 使用伪元素 */
+#particles-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(1px 1px at 20px 30px, rgba(0, 212, 255, 0.3), transparent),
+        radial-gradient(1px 1px at 40px 70px, rgba(139, 92, 246, 0.2), transparent),
+        radial-gradient(1px 1px at 50px 160px, rgba(236, 72, 153, 0.2), transparent),
+        radial-gradient(1px 1px at 90px 40px, rgba(0, 212, 255, 0.3), transparent),
+        radial-gradient(1px 1px at 130px 80px, rgba(139, 92, 246, 0.2), transparent),
+        radial-gradient(1px 1px at 160px 120px, rgba(0, 212, 255, 0.15), transparent),
+        radial-gradient(1.5px 1.5px at 200px 50px, rgba(236, 72, 153, 0.25), transparent),
+        radial-gradient(1px 1px at 250px 190px, rgba(139, 92, 246, 0.2), transparent),
+        radial-gradient(1px 1px at 300px 100px, rgba(0, 212, 255, 0.2), transparent),
+        radial-gradient(1.5px 1.5px at 350px 150px, rgba(236, 72, 153, 0.15), transparent);
+    background-size: 400px 200px;
+    animation: particleDrift 20s linear infinite;
+}
+
+/* 粒子漂移动画 */
+@keyframes particleDrift {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(-20px, -30px); }
+    100% { transform: translate(0, 0); }
+}
+
+
+/* ===== 商品卡片样式 ===== */
+
+/* 商品卡片容器 - 科技感玻璃态 */
+.product-card {
+    background: linear-gradient(135deg, #12121a 0%, #1a1a2e 100%);
+    border: 1px solid rgba(37, 37, 64, 0.5);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+/* 卡片悬停效果：上浮 + 发光边框 */
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0, 212, 255, 0.3);
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(0, 212, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* 卡片悬停时的光扫效果 */
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 212, 255, 0.05),
+        transparent
+    );
+    transition: left 0.6s ease;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.product-card:hover::before {
+    left: 100%;
+}
+
+/* 商品图片容器 */
+.product-card .product-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+}
+
+/* 商品图片 */
+.product-card .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+/* 卡片悬停时图片缩放 */
+.product-card:hover .product-image img {
+    transform: scale(1.08);
+}
+
+/* 图片上的渐变遮罩 */
+.product-card .product-image::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(transparent, rgba(18, 18, 26, 0.8));
+    pointer-events: none;
+}
+
+
+/* ===== 促销标签样式 ===== */
+
+/* 促销折扣标签 */
+.sale-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    background: linear-gradient(135deg, #ec4899, #ef4444);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 20px;
+    z-index: 2;
+    box-shadow: 0 2px 10px rgba(236, 72, 153, 0.4);
+    animation: pulse 2s infinite;
+}
+
+/* 精选标签 */
+.featured-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    background: linear-gradient(135deg, #00d4ff, #8b5cf6);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 20px;
+    z-index: 2;
+    box-shadow: 0 2px 10px rgba(0, 212, 255, 0.3);
+}
+
+
+/* ===== 添加购物车按钮 ===== */
+
+/* 按钮基础样式 */
+.add-to-cart-btn {
+    background: linear-gradient(135deg, #00d4ff, #8b5cf6);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+/* 按钮悬停效果 */
+.add-to-cart-btn:hover {
+    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.4);
+    transform: translateY(-1px);
+}
+
+/* 按钮点击效果 */
+.add-to-cart-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* 按钮光扫效果 */
+.add-to-cart-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 70%
+    );
+    transform: rotate(45deg) translateX(-100%);
+    transition: transform 0.6s;
+}
+
+.add-to-cart-btn:hover::after {
+    transform: rotate(45deg) translateX(100%);
+}
+
+
+/* ===== Toast 通知样式 ===== */
+
+/* Toast 容器 */
+.toast {
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 250px;
+    max-width: 400px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: toastIn 0.4s ease-out;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* 成功通知 */
+.toast-success {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+/* 错误通知 */
+.toast-error {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* 信息通知 */
+.toast-info {
+    background: rgba(0, 212, 255, 0.15);
+    color: #00d4ff;
+    border-color: rgba(0, 212, 255, 0.3);
+}
+
+/* Toast 入场动画 */
+@keyframes toastIn {
+    0% { 
+        opacity: 0; 
+        transform: translateX(100px) scale(0.8); 
+    }
+    100% { 
+        opacity: 1; 
+        transform: translateX(0) scale(1); 
+    }
+}
+
+/* Toast 退场动画 */
+@keyframes toastOut {
+    0% { 
+        opacity: 1; 
+        transform: translateX(0) scale(1); 
+    }
+    100% { 
+        opacity: 0; 
+        transform: translateX(100px) scale(0.8); 
+    }
+}
+
+
+/* ===== 购物车数量徽章动画 ===== */
+
+/* 徽章弹出效果 */
+.badge-pop {
+    animation: badgePop 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes badgePop {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+
+/* ===== 加载动画 ===== */
+
+/* 骨架屏加载效果 */
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        #1a1a2e 25%,
+        #252540 50%,
+        #1a1a2e 75%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: 8px;
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* 加载旋转器 */
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(0, 212, 255, 0.1);
+    border-top-color: #00d4ff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+
+/* ===== 分类标签样式 ===== */
+
+/* 分类标签 */
+.category-tag {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    background: rgba(37, 37, 64, 0.5);
+    color: #9ca3af;
+}
+
+/* 分类标签悬停 */
+.category-tag:hover {
+    background: rgba(0, 212, 255, 0.1);
+    color: #00d4ff;
+    border-color: rgba(0, 212, 255, 0.3);
+}
+
+/* 选中的分类标签 */
+.category-tag.active {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(139, 92, 246, 0.2));
+    color: #00d4ff;
+    border-color: rgba(0, 212, 255, 0.5);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.15);
+}
+
+
+/* ===== 购物车商品项样式 ===== */
+
+/* 购物车商品卡片 */
+.cart-item-card {
+    background: rgba(26, 26, 46, 0.5);
+    border: 1px solid rgba(37, 37, 64, 0.5);
+    border-radius: 12px;
+    padding: 12px;
+    transition: all 0.3s ease;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.cart-item-card:hover {
+    border-color: rgba(0, 212, 255, 0.2);
+    background: rgba(26, 26, 46, 0.8);
+}
+
+/* 数量控制按钮 */
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid rgba(37, 37, 64, 0.8);
+    background: rgba(37, 37, 64, 0.3);
+    color: #9ca3af;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qty-btn:hover {
+    border-color: #00d4ff;
+    color: #00d4ff;
+    background: rgba(0, 212, 255, 0.1);
+}
+
+.qty-btn:active {
+    transform: scale(0.9);
+}
+
+
+/* ===== 订单卡片样式 ===== */
+
+.order-card {
+    background: rgba(26, 26, 46, 0.5);
+    border: 1px solid rgba(37, 37, 64, 0.5);
+    border-radius: 12px;
+    padding: 16px;
+    transition: all 0.3s ease;
+}
+
+.order-card:hover {
+    border-color: rgba(0, 212, 255, 0.2);
+}
+
+/* 订单状态标签 */
+.order-status {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.order-status.pending {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.order-status.paid {
+    background: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.order-status.shipped {
+    background: rgba(0, 212, 255, 0.15);
+    color: #00d4ff;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+
+/* ===== 评分星星样式 ===== */
+
+.rating-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+}
+
+.star {
+    color: #f59e0b;
+    font-size: 12px;
+}
+
+.star.empty {
+    color: #252540;
+}
+
+
+/* ===== 价格样式 ===== */
+
+/* 现价 */
+.price-current {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    color: #00d4ff;
+}
+
+/* 原价（删除线） */
+.price-original {
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    color: #6b7280;
+    text-decoration: line-through;
+}
+
+
+/* ===== 响应式适配 ===== */
+
+/* 平板设备 */
+@media (max-width: 768px) {
+    .product-card .product-image {
+        aspect-ratio: 4/3;
+    }
+    
+    #hero-banner h2 {
+        font-size: 2rem;
+    }
+}
+
+/* 手机设备 */
+@media (max-width: 640px) {
+    #hero-banner {
+        padding: 3rem 1rem;
+    }
+    
+    #hero-banner h2 {
+        font-size: 1.75rem;
+    }
+    
+    .product-card:hover {
+        transform: translateY(-4px);
+    }
+    
+    /* 购物车侧边栏全屏 */
+    #cart-sidebar {
+        max-width: 100%;
+    }
+}
+
+
+/* ===== 选中/聚焦状态辅助样式 ===== */
+
+/* 焦点环 - 可访问性 */
+*:focus-visible {
+    outline: 2px solid rgba(0, 212, 255, 0.5);
+    outline-offset: 2px;
+}
+
+/* 文本选择颜色 */
+::selection {
+    background: rgba(0, 212, 255, 0.3);
+    color: white;
+}
+
+
+/* ===== 空状态提示 ===== */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    color: #6b7280;
+    text-align: center;
+}
+
+.empty-state svg {
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+}
